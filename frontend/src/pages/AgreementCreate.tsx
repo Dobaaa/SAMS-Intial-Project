@@ -614,7 +614,7 @@ export default function AgreementCreate() {
               {errors["project.project_name"] && <p className="mt-1 text-xs text-red-600">{errors["project.project_name"]}</p>}
             </div>
             <div>
-              <label className="mb-1 block text-sm">Site number (used as the {`{SITE_NO}`} part of the reference, e.g. SAG-2026-319-001) <span className="text-red-500">*</span></label>
+              <label className="mb-1 block text-sm">Site number only (e.g. 319 — the reference is generated as SAG-2026-319-001) <span className="text-red-500">*</span></label>
               <input readOnly={projectLocked} className={`w-full rounded border p-2${projectLocked ? " bg-gray-100" : ""}${errors["project.project_code"] ? " border-red-500 bg-red-50" : ""}`} value={project.project_code} onChange={(e) => { if (e.target.value.trim()) clearError("project.project_code"); setProject({ ...project, project_code: e.target.value }); }} />
               {errors["project.project_code"] && <p className="mt-1 text-xs text-red-600">{errors["project.project_code"]}</p>}
             </div>

@@ -1,3 +1,4 @@
+import re
 import uuid
 from datetime import UTC, datetime
 
@@ -26,6 +27,20 @@ async def _get_active_template(db: AsyncSession, template_type: TemplateTypeEnum
         .limit(1)
     )
     return res.scalar_one_or_none()
+
+
+_FULL_REF_RE = re.compile(r"^SAG-\d{4}-(.+?)(?:-\d{3})?$", re.IGNORECASE)
+
+
+def _normalize_site_no(site_no: str | None) -> str | None:
+    """Admins sometimes type a whole reference ("SAG-2026-323-001") into the
+    Site number box; keep only the site part ("323") so the generated ref
+    isn't "SAG-2026-SAG-2026-323-001-001"."""
+    if not site_no:
+        return site_no
+    site_no = site_no.strip()
+    m = _FULL_REF_RE.match(site_no)
+    return m.group(1) if m else site_no
 
 
 async def _build_reference_number(db: AsyncSession, site_no: str) -> str:
@@ -74,7 +89,8 @@ async def create_draft_agreement(
     # subcontractors), so blindly inserting a new Project row violates the
     # unique(project_code) constraint when admin starts a 2nd agreement under
     # the same project.
-    project_code = project_payload.get("project_code")
+    project_payload = {**project_payload, "project_code": _normalize_site_no(project_payload.get("project_code"))}
+    project_code = project_payload["project_code"]
     project: Project | None = None
     if project_code:
         existing = await db.execute(

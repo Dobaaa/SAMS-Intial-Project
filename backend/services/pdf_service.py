@@ -208,6 +208,10 @@ def _build_value_map(agreement: Agreement) -> dict[str, str]:
     # so it can't go stale relative to whatever the admin typed into A06.
     # Admin(3) item 4: blank -> dotted fill-in line, matching the master's
     # Position Title / Facsimile Number rows.
+    # Cover page "Scope Title" ({{F09}}) has no input on live templates;
+    # fall back to the first line of the scope the admin entered (C01).
+    if not value_map.get("F09", "").strip():
+        value_map["F09"] = next((ln.strip() for ln in value_map.get("C01", "").splitlines() if ln.strip()), "")
     sub = agreement.subcontractor
     value_map["SUBCONTRACTOR_CONTACT_PERSON"] = (sub and sub.contact_person) or "……………………………"
     value_map["SUBCONTRACTOR_EMAIL"] = (sub and sub.email) or "……………………………"
