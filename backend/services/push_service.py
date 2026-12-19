@@ -37,6 +37,9 @@ def _fcm_send(tokens: list[str], title: str, body: str, agreement_id: str | None
         for t in tokens
     ]
     resp = messaging.send_each(msgs)
+    for r in resp.responses:
+        if not r.success:
+            logger.warning("FCM send failed: %s: %s", type(r.exception).__name__, r.exception)
     return [t for t, r in zip(tokens, resp.responses) if not r.success and isinstance(r.exception, (messaging.UnregisteredError, messaging.SenderIdMismatchError))]
 
 
