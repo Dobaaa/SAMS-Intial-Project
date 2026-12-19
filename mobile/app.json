@@ -28,6 +28,12 @@
       "expo-sharing",
       "expo-font",
       "expo-notifications"
-    ]
+    ],
+    "owner": "bhatiacon",
+    "extra": {
+      "eas": {
+        "projectId": "965c1996-aa4a-4787-b3f5-910bdd63e839"
+      }
+    }
   }
 }
