@@ -26,7 +26,8 @@
     "plugins": [
       "expo-secure-store",
       "expo-sharing",
-      "expo-font"
+      "expo-font",
+      "expo-notifications"
     ]
   }
 }
