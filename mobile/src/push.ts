@@ -12,6 +12,9 @@ N?.setNotificationHandler({
 
 let deviceToken: string | null = null;
 
+/** True once the device has a registered FCM/APNs token, i.e. the OS already shows pushes itself. */
+export const pushActive = () => deviceToken !== null;
+
 /** Ask permission and register the native FCM/APNs token with the backend. */
 export async function registerPush() {
   if (!N) return;

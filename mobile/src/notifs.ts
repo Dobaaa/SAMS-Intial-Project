@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { AppState } from "react-native";
 import { api } from "./api";
-import { showLocal } from "./push";
+import { pushActive, showLocal } from "./push";
 
 type Listener = (n: Notif) => void;
 const listeners = new Set<Listener>();
@@ -26,7 +26,7 @@ export function useNotifications() {
     const ids = new Set(q.data.items.map((n) => n.id));
     if (seen.current) {
       q.data.items.filter((n) => !seen.current!.has(n.id) && !n.read).forEach((n) => {
-        void showLocal(n);
+        if (!pushActive()) void showLocal(n); // real push already shown by the OS; avoid a duplicate
         listeners.forEach((l) => l(n));
       });
     }
